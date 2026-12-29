@@ -1,4 +1,4 @@
-name: audit
+name: Audit
 
 on:
   push:
@@ -24,25 +24,17 @@ jobs:
           - '8.5'
     steps:
       - name: Setup PHP ${{ matrix.php-version }}
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: ${{ matrix.php-version }}
 
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-
-      - name: Cache Composer Packages
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: ~/.composer/cache
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
+          fetch-depth: 0
 
-      - name: Install Dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress --dev
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
 
-      - name: Run Composer Audit
-        env:
-          COMPOSER_PROCESS_TIMEOUT: 300
+      - name: Audit composer
         run: composer audit
