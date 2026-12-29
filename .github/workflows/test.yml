@@ -1,4 +1,4 @@
-name: test
+name: Test
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   test:
-    name: PHPUnit on PHP ${{ matrix.php-version }} (${{ matrix.dependency-version }}, Ubuntu 24.04)
+    name: PHPUnit ${{ matrix.phpunit-version }} on PHP ${{ matrix.php-version }} (${{ matrix.dependency-version }}, Ubuntu 24.04)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -23,21 +23,28 @@ jobs:
           - '8.3'
           - '8.4'
           - '8.5'
+        phpunit-version:
+          - '12.5.8'
+          - '13.0'
         dependency-version:
           - prefer-lowest
           - prefer-stable
+        exclude:
+          - php-version: '8.3'
+            phpunit-version: '13.0'
     steps:
       - name: Setup PHP ${{ matrix.php-version }}
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: ${{ matrix.php-version }}
-          extensions: mbstring, xml
 
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
 
-      - name: Install Dependencies
-        run: composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-progress
+      - name: Install dependencies
+        run: composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-progress --with="phpunit/phpunit:${{ matrix.phpunit-version }}"
 
-      - name: Run PHPUnit
+      - name: Run PHPUnit ${{ matrix.phpunit-version }}
         run: vendor/bin/phpunit --configuration=phpunit.xml.dist --no-progress

@@ -1,4 +1,4 @@
-name: keepalive
+name: Keepalive
 
 on:
   schedule:
@@ -14,10 +14,10 @@ permissions:
 
 jobs:
   keepalive:
-    name: Keep Workflows Alive on Ubuntu 24.04
+    name: Keepalive (Ubuntu 24.04)
     runs-on: ubuntu-24.04
     steps:
-      - name: Re-enable Workflows
+      - name: Re-enable workflows
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -1,4 +1,4 @@
-# Purchaser
+# BVP Purchaser
 
 [![php](https://poser.pugx.org/bvp/purchaser/require/php)](https://packagist.org/packages/bvp/purchaser)
 [![stable](https://poser.pugx.org/bvp/purchaser/v/stable)](https://packagist.org/packages/bvp/purchaser)
@@ -11,9 +11,9 @@
 [![keepalive](https://github.com/boatracevibeproject/purchaser/actions/workflows/keepalive.yml/badge.svg)](https://github.com/boatracevibeproject/purchaser/actions/workflows/keepalive.yml)
 [![dependabot-updates](https://github.com/boatracevibeproject/purchaser/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/boatracevibeproject/purchaser/actions/workflows/dependabot/dependabot-updates)
 
-Purchaser は、舟券を自動購入するための PHP ライブラリです。
+BVP Purchaser は、舟券を自動購入するための PHP ライブラリです。
 
-## インストール
+## 💾 Installation
 
 ```bash
 composer require bvp/purchaser
@@ -23,7 +23,7 @@ composer require bvp/purchaser
 （[クイックスタート](#クイックスタート) の Step 3 参照）。接続先の既定は `http://localhost:4444` で、
 変えるなら `Purchaser::instance(seleniumServerUrl: 'http://selenium:4444')` のように渡してください。
 
-## 使い方
+## ⚡ Usage
 
 ### 朝に入金だけ済ませておく
 
@@ -295,6 +295,6 @@ docker run -d -p 4444:4444 --shm-size="2g" --name selenium-standalone-chrome sel
 - ソースコードを理解した上で、責任を持って運用してください。
 - ご不明点がある場合は、必ず専門家に相談してください。
 
-## ライセンス
+## 📄 License
 
-Purchaser は [MIT license](LICENSE) の元で公開されています。
+BVP Purchaser は [MIT license](LICENSE) の元で公開されています。

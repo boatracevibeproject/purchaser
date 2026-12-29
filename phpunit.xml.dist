@@ -7,7 +7,7 @@
     stopOnFailure="false"
 >
     <testsuites>
-        <testsuite name="Boatrace Venture Project">
+        <testsuite name="BVP Purchaser">
             <directory suffix="Test.php">tests/</directory>
         </testsuite>
     </testsuites>
